@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- Empty fields of the new session dialog no longer show a band of another colour
+
 ## [0.2.0] - 2026-12-30
 
 ### Added

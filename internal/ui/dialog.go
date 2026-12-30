@@ -88,10 +88,17 @@ func (m *Model) createDialog(h int) []string {
 		m.form[i].Width = max(1, w-10) // label, and the cursor at the end
 	}
 	label := func(s string) string { return m.st.soft.Render(fit(s, 9)) }
+	field := func(i int) string {
+		f := m.form[i]
+		if f.Value() == "" {
+			f.Width = 0 // else it pads its placeholder without our background
+		}
+		return f.View()
+	}
 	out := []string{
 		label("Machine") + st.Render("‹ "+mc.Title+" ›"),
-		label("Folder") + m.form[0].View(),
-		label("Command") + m.form[1].View(),
+		label("Folder") + field(0),
+		label("Command") + field(1),
 	}
 	// The room for folders is always there, so that the box does not jump.
 	room := min(formFolders, h-len(out)-3)

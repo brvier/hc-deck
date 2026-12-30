@@ -9,7 +9,9 @@ import (
 
 	"github.com/brvier/hc-deck/internal/model"
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
+	"github.com/muesli/termenv"
 )
 
 // The dialog is centred, and what is behind stays in place around it.
@@ -34,6 +36,23 @@ func TestDialogOverList(t *testing.T) {
 			t.Errorf("%s:\n%s", key, v)
 		}
 		press(m, "esc")
+	}
+}
+
+// Every blank of the dialog has a background, empty fields included.
+func TestDialogHasNoHole(t *testing.T) {
+	before := lipgloss.ColorProfile()
+	lipgloss.SetColorProfile(termenv.TrueColor)
+	defer lipgloss.SetColorProfile(before)
+	m := loaded(1)
+	m.setTheme("nord")
+	m.Update(tea.WindowSizeMsg{Width: 120, Height: 30})
+	press(m, "n")
+	m.form[0].SetValue("")
+	for _, l := range m.dialog(29) {
+		if strings.Contains(l, "\x1b[0m ") {
+			t.Errorf("%q", l)
+		}
 	}
 }
 
