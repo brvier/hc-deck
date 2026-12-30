@@ -93,8 +93,8 @@ theme = "gruvbox"
 ```
 
 `gruvbox` (par défaut) choisit le clair ou le foncé selon le fond du terminal. Les autres :
-`gruvbox-dark`, `gruvbox-light`, `catppuccin-mocha`, `catppuccin-latte`, `nord`, `tokyo-night`, `black` et
-`terminal`. Les couleurs exactes (RVB) choisies par un programme sont conservées.
+`gruvbox-dark`, `gruvbox-light`, `catppuccin-mocha`, `catppuccin-latte`, `nord`, `tokyo-night`, `black`,
+`black-cyan` et `terminal`. Les couleurs exactes (RVB) choisies par un programme sont conservées.
 
 ## À savoir
 

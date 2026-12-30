@@ -67,7 +67,7 @@ func TestConfigPath(t *testing.T) {
 	}
 }
 
-// The black theme is made to be read: every text reaches the 4.5 of WCAG AA on its background.
+// The black themes are made to be read: every text reaches the 4.5 of WCAG AA on its background.
 func TestBlackIsReadable(t *testing.T) {
 	light := func(hex string) (l float64) {
 		for i, k := range []float64{0.2126, 0.7152, 0.0722} {
@@ -82,16 +82,18 @@ func TestBlackIsReadable(t *testing.T) {
 		}
 		return l
 	}
-	p := palettes["black"]
-	check := func(fg, bg string) {
-		a, b := light(fg), light(bg)
-		if c := (max(a, b) + 0.05) / (min(a, b) + 0.05); c < 4.5 {
-			t.Errorf("%s on %s: contrast %.1f", fg, bg, c)
+	for _, name := range []string{"black", "black-cyan"} {
+		p := palettes[name]
+		check := func(fg, bg string) {
+			a, b := light(fg), light(bg)
+			if c := (max(a, b) + 0.05) / (min(a, b) + 0.05); c < 4.5 {
+				t.Errorf("%s: %s on %s: contrast %.1f", name, fg, bg, c)
+			}
 		}
+		for _, c := range append([]string{p.Fg, p.Soft, p.Bright, p.Muted, p.Accent}, append(p.Normal[:], p.Vivid[:]...)...) {
+			check(c, p.Bg)
+			check(c, p.Side)
+		}
+		check(p.Bright, p.Select)
 	}
-	for _, c := range append([]string{p.Fg, p.Soft, p.Bright, p.Muted, p.Accent}, append(p.Normal[:], p.Vivid[:]...)...) {
-		check(c, p.Bg)
-		check(c, p.Side)
-	}
-	check(p.Bright, p.Select)
 }

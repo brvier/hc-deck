@@ -105,8 +105,8 @@ theme = "gruvbox"
 ```
 
 `gruvbox` (the default) picks light or dark from the background of your terminal. The others are
-`gruvbox-dark`, `gruvbox-light`, `catppuccin-mocha`, `catppuccin-latte`, `nord`, `tokyo-night`, `black` and
-`terminal`. Exact RGB colours chosen by a program are left alone.
+`gruvbox-dark`, `gruvbox-light`, `catppuccin-mocha`, `catppuccin-latte`, `nord`, `tokyo-night`, `black`,
+`black-cyan` and `terminal`. Exact RGB colours chosen by a program are left alone.
 
 ## Good to know
 
