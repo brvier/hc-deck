@@ -73,6 +73,11 @@ Dans la liste :
 | `t` | changer de thème |
 | `q` | quitter, sans rien arrêter |
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/new-session-light.png">
+  <img src="docs/img/new-session-dark.png" alt="hc-deck : le dialogue de nouvelle session, avec les dossiers qui correspondent à la saisie">
+</picture>
+
 Dans une session, tout le clavier est pour le programme, sauf :
 
 | Touche | Action |
@@ -91,6 +96,11 @@ Pour sélectionner du texte à la souris, gardez `Maj` enfoncée.
 ```toml
 theme = "gruvbox"
 ```
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/theme-light.png">
+  <img src="docs/img/theme-dark.png" alt="hc-deck : le dialogue des thèmes, avec l'aperçu du thème choisi sur tout l'écran">
+</picture>
 
 `gruvbox` (par défaut) choisit le clair ou le foncé selon le fond du terminal. Les autres :
 `gruvbox-dark`, `gruvbox-light`, `catppuccin-mocha`, `catppuccin-latte`, `nord`, `tokyo-night` et

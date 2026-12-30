@@ -86,6 +86,11 @@ In the list:
 | `t` | change theme |
 | `q` | quit; nothing stops |
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/new-session-light.png">
+  <img src="docs/img/new-session-dark.png" alt="hc-deck: the new session dialog, with the folders that match what is typed">
+</picture>
+
 In a session, every key goes to the program except:
 
 | Key | Action |
@@ -104,6 +109,11 @@ kept in `~/.config/hc-deck/config.toml`:
 ```toml
 theme = "gruvbox"
 ```
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/img/theme-light.png">
+  <img src="docs/img/theme-dark.png" alt="hc-deck: the theme dialog, with the chosen theme previewed on the whole screen">
+</picture>
 
 `gruvbox` (the default) picks light or dark from the background of your terminal. The others are
 `gruvbox-dark`, `gruvbox-light`, `catppuccin-mocha`, `catppuccin-latte`, `nord`, `tokyo-night` and
