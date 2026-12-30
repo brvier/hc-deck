@@ -60,8 +60,7 @@ quit it, and every session keeps going.
 
 ## Install
 
-You need Linux, [herdr-core](https://herdr.dev/core/) (`hc`, tested with 0.1.23) and Go 1.27 or later.
-macOS is untested.
+You need Linux or macOS, [herdr-core](https://herdr.dev/core/) (`hc`, tested with 0.1.23) and Go 1.27 or later.
 
 ```sh
 git clone https://github.com/brvier/hc-deck.git
@@ -106,8 +105,8 @@ theme = "gruvbox"
 ```
 
 `gruvbox` (the default) picks light or dark from the background of your terminal. The others are
-`gruvbox-dark`, `gruvbox-light`, `catppuccin-mocha`, `catppuccin-latte`, `nord`, `tokyo-night` and
-`terminal`. Exact RGB colours chosen by a program are left alone.
+`gruvbox-dark`, `gruvbox-light`, `catppuccin-mocha`, `catppuccin-latte`, `nord`, `tokyo-night`, `black`,
+`black-cyan` and `terminal`. Exact RGB colours chosen by a program are left alone.
 
 ## Good to know
 

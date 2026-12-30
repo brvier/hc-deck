@@ -38,13 +38,15 @@ const (
 // Names is the order of the menu.
 var Names = []string{
 	"gruvbox", "gruvbox-dark", "gruvbox-light",
-	"catppuccin-mocha", "catppuccin-latte", "nord", "tokyo-night", Terminal,
+	"catppuccin-mocha", "catppuccin-latte", "nord", "tokyo-night", "black", "black-cyan", Terminal,
 }
 
 // About explains the names that do not speak for themselves.
 var About = map[string]string{
-	"gruvbox": "light or dark, like the terminal",
-	Terminal:  "the colours of the terminal",
+	"gruvbox":    "light or dark, like the terminal",
+	"black":      "plain black, high contrast",
+	"black-cyan": "black everywhere, cyan and violet",
+	Terminal:     "the colours of the terminal",
 }
 
 var palettes = map[string]*Palette{
@@ -77,6 +79,20 @@ var palettes = map[string]*Palette{
 		Muted: "#4c566a", Select: "#434c5e", Accent: "#81a1c1",
 		Normal: [6]string{"#bf616a", "#a3be8c", "#ebcb8b", "#81a1c1", "#b48ead", "#88c0d0"},
 		Vivid:  [6]string{"#bf616a", "#a3be8c", "#ebcb8b", "#81a1c1", "#b48ead", "#8fbcbb"},
+	},
+	// A plain black terminal: grey text, white titles, bright colours.
+	"black": {
+		Bg: "#000000", Side: "#0e0e0e", Fg: "#c7c7c7", Soft: "#a0a0a0", Bright: "#ffffff",
+		Muted: "#7f7f7f", Select: "#333333", Accent: "#7c9cff",
+		Normal: [6]string{"#f0524a", "#00c300", "#c7c400", "#5c7cff", "#d65fd3", "#00c5c7"},
+		Vivid:  [6]string{"#ff6e67", "#5ffa67", "#fffc67", "#8c9eff", "#ff77ff", "#60fdff"},
+	},
+	// The same black for the list and the session, with the bright colours only.
+	"black-cyan": {
+		Bg: "#000000", Side: "#000000", Fg: "#c7c7c7", Soft: "#a0a0a0", Bright: "#ffffff",
+		Muted: "#7f7f7f", Select: "#333333", Accent: "#60fdff",
+		Normal: [6]string{"#ff6d67", "#5ffa67", "#fffc67", "#787ff3", "#ff77ff", "#60fdff"},
+		Vivid:  [6]string{"#ff6d67", "#5ffa67", "#fffc67", "#787ff3", "#ff77ff", "#60fdff"},
 	},
 	"tokyo-night": {
 		Bg: "#1a1b26", Side: "#13141c", Fg: "#a9b1d6", Soft: "#b4bee6", Bright: "#c0caf5",
@@ -112,9 +128,18 @@ func isLight(hex string) bool {
 
 func known(name string) bool { return name == "gruvbox" || name == Terminal || palettes[name] != nil }
 
+// path is the same on every system, next to the settings of hc: os.UserConfigDir
+// would answer ~/Library/Application Support on macOS and ignore XDG_CONFIG_HOME.
 func path() (string, error) {
-	d, err := os.UserConfigDir()
-	return filepath.Join(d, "hc-deck", "config.toml"), err
+	d := os.Getenv("XDG_CONFIG_HOME")
+	if !filepath.IsAbs(d) {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return "", err
+		}
+		d = filepath.Join(home, ".config")
+	}
+	return filepath.Join(d, "hc-deck", "config.toml"), nil
 }
 
 // Load reads the chosen theme. On error it also returns the default one.
