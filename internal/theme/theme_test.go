@@ -53,3 +53,14 @@ func TestConfig(t *testing.T) {
 		t.Error(n, err)
 	}
 }
+
+func TestConfigPath(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	for _, d := range []string{"", "relative"} {
+		t.Setenv("XDG_CONFIG_HOME", d)
+		if p, err := path(); p != filepath.Join(home, ".config", "hc-deck", "config.toml") || err != nil {
+			t.Errorf("XDG_CONFIG_HOME=%q: %s %v", d, p, err)
+		}
+	}
+}

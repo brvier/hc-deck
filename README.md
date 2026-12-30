@@ -60,8 +60,7 @@ quit it, and every session keeps going.
 
 ## Install
 
-You need Linux, [herdr-core](https://herdr.dev/core/) (`hc`, tested with 0.1.23) and Go 1.27 or later.
-macOS is untested.
+You need Linux or macOS, [herdr-core](https://herdr.dev/core/) (`hc`, tested with 0.1.23) and Go 1.27 or later.
 
 ```sh
 git clone https://github.com/brvier/hc-deck.git
