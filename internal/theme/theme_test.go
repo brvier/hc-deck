@@ -1,9 +1,11 @@
 package theme
 
 import (
+	"math"
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"testing"
 )
 
@@ -63,4 +65,33 @@ func TestConfigPath(t *testing.T) {
 			t.Errorf("XDG_CONFIG_HOME=%q: %s %v", d, p, err)
 		}
 	}
+}
+
+// The black theme is made to be read: every text reaches the 4.5 of WCAG AA on its background.
+func TestBlackIsReadable(t *testing.T) {
+	light := func(hex string) (l float64) {
+		for i, k := range []float64{0.2126, 0.7152, 0.0722} {
+			n, _ := strconv.ParseUint(hex[1+2*i:3+2*i], 16, 8)
+			v := float64(n) / 255
+			if v <= 0.04045 {
+				v /= 12.92
+			} else {
+				v = math.Pow((v+0.055)/1.055, 2.4)
+			}
+			l += k * v
+		}
+		return l
+	}
+	p := palettes["black"]
+	check := func(fg, bg string) {
+		a, b := light(fg), light(bg)
+		if c := (max(a, b) + 0.05) / (min(a, b) + 0.05); c < 4.5 {
+			t.Errorf("%s on %s: contrast %.1f", fg, bg, c)
+		}
+	}
+	for _, c := range append([]string{p.Fg, p.Soft, p.Bright, p.Muted, p.Accent}, append(p.Normal[:], p.Vivid[:]...)...) {
+		check(c, p.Bg)
+		check(c, p.Side)
+	}
+	check(p.Bright, p.Select)
 }

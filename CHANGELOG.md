@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- `black` theme: plain black background, grey text, bright colours
 - macOS: the Makefile works with the tools Apple ships, and the theme is kept in `~/.config/hc-deck` there too
 
 ## [0.1.0] - 2026-12-30
