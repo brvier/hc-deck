@@ -47,8 +47,8 @@ Quittez-le, toutes les sessions continuent.
 
 ## Installation
 
-Il faut Linux, [herdr-core](https://herdr.dev/core/) (`hc`, testé avec la 0.1.23) et Go 1.27 ou plus
-récent. Non testé sur macOS.
+Il faut Linux ou macOS, [herdr-core](https://herdr.dev/core/) (`hc`, testé avec la 0.1.23) et Go 1.27 ou plus
+récent.
 
 ```sh
 git clone https://github.com/brvier/hc-deck.git

@@ -112,9 +112,18 @@ func isLight(hex string) bool {
 
 func known(name string) bool { return name == "gruvbox" || name == Terminal || palettes[name] != nil }
 
+// path is the same on every system, next to the settings of hc: os.UserConfigDir
+// would answer ~/Library/Application Support on macOS and ignore XDG_CONFIG_HOME.
 func path() (string, error) {
-	d, err := os.UserConfigDir()
-	return filepath.Join(d, "hc-deck", "config.toml"), err
+	d := os.Getenv("XDG_CONFIG_HOME")
+	if !filepath.IsAbs(d) {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return "", err
+		}
+		d = filepath.Join(home, ".config")
+	}
+	return filepath.Join(d, "hc-deck", "config.toml"), nil
 }
 
 // Load reads the chosen theme. On error it also returns the default one.
