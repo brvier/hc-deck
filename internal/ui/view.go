@@ -2,11 +2,9 @@ package ui
 
 import (
 	"fmt"
-	"slices"
 	"strings"
 
 	"github.com/brvier/hc-deck/internal/model"
-	"github.com/brvier/hc-deck/internal/theme"
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
 )
@@ -153,61 +151,6 @@ func (m *Model) sessionView(w, h int) []string {
 	return out
 }
 
-// menu draws a choice in a list.
-func (m *Model) menu(title string, lines []string, at int, hint string, w int) []string {
-	out := []string{m.st.title.Render(fit(" "+title, w)), ""}
-	for i, l := range lines {
-		st := m.st.body
-		if i == at {
-			st = m.st.choice
-		}
-		out = append(out, st.Render(fit("  "+l, w)))
-	}
-	return append(out, "", m.st.soft.Render(fit(" "+hint, w)))
-}
-
-func (m *Model) assignView(w int) []string {
-	var names []string
-	for _, c := range m.choices {
-		names = append(names, c.name)
-	}
-	return m.menu("Assign "+m.target.Address+" to", names, m.choice, "The Herdr app shows it in a new tab.", w)
-}
-
-func (m *Model) themeView(w, h int) []string {
-	var names []string
-	for _, n := range theme.Names {
-		if a := theme.About[n]; a != "" {
-			n = fmt.Sprintf("%-17s %s", n, a)
-		}
-		names = append(names, n)
-	}
-	out := m.menu("Theme", names, slices.Index(theme.Names, m.theme), "Live preview, enter to keep.", w)
-	// The session stays visible below, to judge on the real thing.
-	if room := h - len(out) - 1; m.live != nil && room > 0 {
-		out = append(append(out, ""), m.live.screen.View(w, room, false, m.palette)...)
-	}
-	return out
-}
-
-func (m *Model) createView(w int) []string {
-	mc := m.machines[min(m.formMachine, len(m.machines)-1)]
-	st := m.st.body
-	if m.formField == 0 {
-		st = m.st.choice
-	}
-	for i := range m.form {
-		m.form[i].Width = max(5, w-14)
-	}
-	label := func(s string) string { return m.st.soft.Render(fit(" "+s, 11)) }
-	return []string{
-		m.st.title.Render(fit(" New session", w)), "",
-		label("Machine") + st.Render("‹ "+mc.Title+" ›"),
-		label("Folder") + m.form[0].View(),
-		label("Command") + m.form[1].View(),
-	}
-}
-
 func (m *Model) footer() string {
 	switch {
 	case m.connErr != nil:
@@ -227,7 +170,10 @@ func (m *Model) footer() string {
 	case theming:
 		help = "↑↓ try  enter keep  esc cancel"
 	case creating:
-		help = "tab next field  ←→ machine  enter create  esc cancel"
+		help = "tab or ↑↓ other field  ←→ machine  enter create  esc cancel"
+		if m.formField == 1 {
+			help = "tab complete  ↑↓ other field  enter create  esc cancel"
+		}
 	default:
 		if f := m.filter.Value(); f != "" {
 			help = "filter: " + f + "  (esc to clear)"
@@ -267,17 +213,8 @@ func (m *Model) View() string {
 	var left, right []string
 	first := m.st.side
 	split, lw, rw := m.layout()
-	switch m.mode {
-	case assigning:
-		right = m.assignView(rw)
-	case creating:
-		right = m.createView(rw)
-	case theming:
-		right = m.themeView(rw, h)
-	default:
-		if split || m.router.Focused() {
-			right = m.sessionView(rw, h)
-		}
+	if split || m.router.Focused() {
+		right = m.sessionView(rw, h)
 	}
 	switch {
 	case !split && right != nil:
@@ -288,7 +225,7 @@ func (m *Model) View() string {
 	default:
 		left = m.listView(lw, h)
 	}
-	var b strings.Builder
+	lines := make([]string, h)
 	for i := range h {
 		l, r := "", ""
 		if i < len(left) {
@@ -298,11 +235,13 @@ func (m *Model) View() string {
 			r = right[i]
 		}
 		if split {
-			b.WriteString(m.pad(l, lw, first) + m.st.border.Render("│") + m.pad(r, rw, m.st.body))
+			lines[i] = m.pad(l, lw, first) + m.st.border.Render("│") + m.pad(r, rw, m.st.body)
 		} else {
-			b.WriteString(m.pad(l, lw, first))
+			lines[i] = m.pad(l, lw, first)
 		}
-		b.WriteByte('\n')
 	}
-	return b.String() + m.footer()
+	if box := m.dialog(h); box != nil {
+		overlay(lines, box, m.width)
+	}
+	return strings.Join(append(lines, m.footer()), "\n")
 }

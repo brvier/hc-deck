@@ -67,7 +67,7 @@ Dans la liste :
 |---|---|
 | `↑` `↓`, `j` `k`, clic | choisir la session affichée à droite |
 | `Entrée`, `→`, clic à droite | écrire dans la session |
-| `n` | nouvelle session : machine, dossier, commande |
+| `n` | nouvelle session : machine, dossier (`Tab` le complète, sur les autres machines aussi), commande |
 | `a` | ranger dans un espace une session qui n'en a pas |
 | `/` | filtrer |
 | `t` | changer de thème |
@@ -85,7 +85,7 @@ Pour sélectionner du texte à la souris, gardez `Maj` enfoncée.
 
 ## Thèmes
 
-`t` ouvre le menu et montre chaque thème sur tout l'écran, session comprise. Le choix est gardé dans
+`t` ouvre un dialogue et montre chaque thème sur tout l'écran, session comprise. Le choix est gardé dans
 `~/.config/hc-deck/config.toml` :
 
 ```toml

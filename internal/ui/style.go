@@ -14,7 +14,8 @@ type styles struct {
 	side, machine, space, idle, selected lipgloss.Style // the list
 	states                               map[string]lipgloss.Style
 	border                               lipgloss.Style
-	body, title, soft, danger, choice    lipgloss.Style // the right pane
+	body, danger                         lipgloss.Style // the right pane
+	dialog, frame, title, soft, choice   lipgloss.Style // the dialogs
 	head, headFocused                    lipgloss.Style
 	foot, footText, footError            lipgloss.Style
 }
@@ -28,7 +29,8 @@ func newStyles(p *theme.Palette) styles {
 		return styles{
 			side: n, machine: bold, space: c("4"), idle: dim, selected: invert,
 			states: map[string]lipgloss.Style{"working": c("3"), "blocked": c("1").Bold(true), "error": c("1"), "done": c("2")},
-			border: dim, body: n, title: bold, soft: dim, danger: c("1"), choice: invert,
+			border: dim, body: n, danger: c("1"),
+			dialog: n, frame: c("4"), title: bold, soft: dim, choice: invert,
 			head: dim, headFocused: invert, foot: dim, footText: n, footError: c("1"),
 		}
 	}
@@ -44,8 +46,9 @@ func newStyles(p *theme.Palette) styles {
 			"error": on(red, p.Side), "done": on(green, p.Side),
 		},
 		border: on(p.Muted, p.Side),
-		body:   on(p.Fg, p.Bg), title: on(p.Bright, p.Bg).Bold(true), soft: on(p.Soft, p.Bg),
-		danger: on(red, p.Bg), choice: on(p.Bright, p.Select).Bold(true),
+		body:   on(p.Fg, p.Bg), danger: on(red, p.Bg),
+		dialog: on(p.Fg, p.Side), frame: on(p.Accent, p.Side), title: on(p.Bright, p.Side).Bold(true),
+		soft: on(p.Soft, p.Side), choice: on(p.Bright, p.Select).Bold(true),
 		head: on(p.Soft, p.Side), headFocused: on(p.Bg, p.Accent).Bold(true),
 		foot: on(p.Soft, p.Side), footText: on(p.Fg, p.Side), footError: on(red, p.Side),
 	}
@@ -65,7 +68,7 @@ func (m *Model) setTheme(name string) {
 	}
 	input(&m.filter, m.st.footText, m.st.foot)
 	for i := range m.form {
-		input(&m.form[i], m.st.body, m.st.soft)
+		input(&m.form[i], m.st.dialog, m.st.soft)
 	}
 }
 

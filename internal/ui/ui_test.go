@@ -38,7 +38,7 @@ func press(m *Model, keys ...string) {
 
 // The screen always has exactly the size of the terminal, in every mode.
 func TestViewSize(t *testing.T) {
-	for _, keys := range [][]string{nil, {"a"}, {"n"}, {"t"}, {"/", "t"}, {"G"}} {
+	for _, keys := range [][]string{nil, {"a"}, {"n"}, {"t"}, {"/", "t"}, {"G"}, {"n", "tab"}} {
 		for _, n := range []int{0, 1, 60} {
 			for _, w := range []int{20, 69, 70, 200} {
 				for _, h := range []int{3, 12, 40} {
@@ -101,7 +101,7 @@ func TestLostCore(t *testing.T) {
 
 func TestCreateOnOfflineMachine(t *testing.T) {
 	m := loaded(1)
-	press(m, "n", "tab", "tab", "right", "right", "enter")
+	press(m, "n", "down", "down", "right", "right", "enter")
 	if m.mode != creating || !strings.Contains(m.notice, "unreachable") {
 		t.Error(m.mode, m.notice)
 	}

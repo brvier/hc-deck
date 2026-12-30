@@ -80,7 +80,7 @@ In the list:
 |---|---|
 | `↑` `↓`, `j` `k`, click | choose the session shown on the right |
 | `Enter`, `→`, click on the right | type in the session |
-| `n` | new session: machine, folder, command |
+| `n` | new session: machine, folder (`Tab` completes it, on other machines too), command |
 | `a` | move a session without a space into one |
 | `/` | filter |
 | `t` | change theme |
@@ -98,7 +98,7 @@ To select text with the mouse, hold `Shift` while dragging.
 
 ## Themes
 
-`t` opens the menu and previews each theme on the whole screen, session included. The choice is
+`t` opens a dialog and previews each theme on the whole screen, session included. The choice is
 kept in `~/.config/hc-deck/config.toml`:
 
 ```toml

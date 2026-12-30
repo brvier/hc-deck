@@ -256,6 +256,39 @@ func (c *Client) Run(ctx context.Context, machine, cwd, line string) (string, er
 	return t.Address, err
 }
 
+// listScript prints the full path of a folder, then its content; the names of
+// folders, links included, end with a slash.
+const listScript = `unset CDPATH; cd -- "$1" && pwd && ls -1ALp`
+
+// Folders lists the folders inside dir on another machine, and returns the full
+// path of dir. A relative dir starts from the home folder of that machine.
+func (c *Client) Folders(ctx context.Context, machine, dir string) (string, []string, error) {
+	if dir == "" {
+		dir = "."
+	}
+	var r struct {
+		Stdout []byte `json:"stdout"`
+	}
+	err := c.Call(ctx, "machine.exec", map[string]any{
+		"on": machine, "argv": []string{"sh", "-c", listScript, "sh", dir}, "timeout": 5,
+	}, &r)
+	if err != nil {
+		return "", nil, err
+	}
+	// The exit code says nothing: a single dead link is enough for ls to fail.
+	path, rest, ok := strings.Cut(string(r.Stdout), "\n")
+	if !ok {
+		return "", nil, errors.New("cannot read this folder")
+	}
+	var names []string
+	for _, l := range strings.Split(rest, "\n") {
+		if n, ok := strings.CutSuffix(l, "/"); ok {
+			names = append(names, n)
+		}
+	}
+	return path, names, nil
+}
+
 // Assign puts a session in a space of its machine, in a new tab. An empty space
 // creates a new one.
 func (c *Client) Assign(ctx context.Context, address, space string) error {

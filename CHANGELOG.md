@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+- `Tab` completes the folder of a new session, on this machine and on the others
+
+### Changed
+- Theme, space and new session choices open in a framed dialog in the middle of the screen
+
 ## [0.1.0] - 2026-12-30
 
 ### Added

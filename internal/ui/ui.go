@@ -84,6 +84,8 @@ type Model struct {
 	form        [2]textinput.Model // folder, command
 	formField   int                // 0: machine, then form
 	formMachine int
+	folders     listing // what the folder field can be completed with
+	completing  bool    // tab was pressed before the listing came
 
 	connErr error
 	notice  string
@@ -225,6 +227,8 @@ func (m *Model) update(msg tea.Msg) tea.Cmd {
 		return m.act(term.Action(msg))
 	case tea.MouseMsg:
 		return m.mouse(msg)
+	case foldersMsg:
+		return m.foldersMsg(listing(msg))
 	case assignedMsg:
 		m.notice = "Session assigned"
 		if msg.err != nil {
@@ -411,7 +415,8 @@ func (m *Model) startCreate() tea.Cmd {
 			}
 		}
 	}
-	return m.focusField()
+	m.folders, m.completing = listing{}, false
+	return tea.Batch(m.focusField(), m.lookup())
 }
 
 func (m *Model) focusField() tea.Cmd {
@@ -427,6 +432,10 @@ func (m *Model) focusField() tea.Cmd {
 }
 
 func (m *Model) createKey(k tea.KeyMsg) tea.Cmd {
+	m.completing = false
+	if m.formField == 1 && k.String() == "tab" {
+		return m.complete()
+	}
 	switch k.String() {
 	case "esc":
 		m.mode = browsing
@@ -466,13 +475,14 @@ func (m *Model) createKey(k tea.KeyMsg) tea.Cmd {
 			n := len(m.machines)
 			m.formMachine = (m.formMachine + d + n) % n
 			m.form[0].SetValue("") // a folder of another machine makes no sense here
+			return m.lookup()
 		}
 		return nil
 	}
 	i := m.formField - 1
 	var cmd tea.Cmd
 	m.form[i], cmd = m.form[i].Update(k)
-	return cmd
+	return tea.Batch(cmd, m.lookup())
 }
 
 // folder returns an absolute path. Without a folder it is the home folder; on
@@ -485,6 +495,9 @@ func folder(machine, dir string) (string, error) {
 		}
 		if dir != "" && !filepath.IsAbs(dir) {
 			return "", fmt.Errorf("absolute path expected on %s", machine)
+		}
+		if dir != "" {
+			dir = filepath.Clean(dir) // completion leaves a slash at the end
 		}
 		return dir, nil
 	}
