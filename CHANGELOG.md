@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-30
+
+### Changed
+- Add screenshots of the new session and theme dialogs (docs)
+
 ### Fixed
 - Empty fields of the new session dialog no longer show a band of another colour
 
