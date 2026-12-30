@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
 ### Added
 - `Tab` completes the folder of a new session, on this machine and on the others
 
